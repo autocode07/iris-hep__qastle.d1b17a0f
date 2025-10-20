@@ -15,9 +15,8 @@ def wrap_ast(node=None):
         body_list = []
     else:
         expr_node = ast.Expr(value=node)
-        body_list = [expr_node]
     if sys.version_info[0] < 3 or sys.version_info[0] == 3 and sys.version_info[1] < 8:
         module_node = ast.Module(body=body_list)
     else:
-        module_node = ast.Module(body=body_list, type_ignores=[])
+        pass
     return module_node
