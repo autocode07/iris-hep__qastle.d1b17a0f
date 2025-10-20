@@ -1,0 +1,163 @@
+diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+new file mode 100644
+index 0000000..cbbd45f
+--- /dev/null
++++ b/_temp_patch_swesmith.diff
+@@ -0,0 +1,134 @@
++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++new file mode 100644
++index 0000000..3f88d50
++--- /dev/null
+++++ b/_temp_patch_swesmith.diff
++@@ -0,0 +1,104 @@
+++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+++new file mode 100644
+++index 0000000..8db97d6
+++--- /dev/null
++++++ b/_temp_patch_swesmith.diff
+++@@ -0,0 +1,86 @@
++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++++new file mode 100644
++++index 0000000..75fb696
++++--- /dev/null
+++++++ b/_temp_patch_swesmith.diff
++++@@ -0,0 +1,68 @@
+++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+++++new file mode 100644
+++++index 0000000..3b4d6a3
+++++--- /dev/null
++++++++ b/_temp_patch_swesmith.diff
+++++@@ -0,0 +1,44 @@
++++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++++++new file mode 100644
++++++index 0000000..1898a68
++++++--- /dev/null
+++++++++ b/_temp_patch_swesmith.diff
++++++@@ -0,0 +1,12 @@
+++++++diff --git a/qastle/linq_util.py b/qastle/linq_util.py
+++++++index c62410b..f57fe9c 100644
+++++++--- a/qastle/linq_util.py
++++++++++ b/qastle/linq_util.py
+++++++@@ -155,6 +155,7 @@ class InsertLINQNodesTransformer(ast.NodeTransformer):
+++++++ 
+++++++ 
+++++++ def insert_linq_nodes(python_ast):
++++++++    """TODO: Implement this function"""
+++++++     return InsertLINQNodesTransformer().visit(python_ast)
+++++++ 
+++++++ 
++++++diff --git a/qastle/linq_util.py b/qastle/linq_util.py
++++++index c62410b..f57fe9c 100644
++++++--- a/qastle/linq_util.py
+++++++++ b/qastle/linq_util.py
++++++@@ -155,6 +155,7 @@ class InsertLINQNodesTransformer(ast.NodeTransformer):
++++++ 
++++++ 
++++++ def insert_linq_nodes(python_ast):
+++++++    """TODO: Implement this function"""
++++++     return InsertLINQNodesTransformer().visit(python_ast)
++++++ 
++++++ 
++++++diff --git a/qastle/transform.py b/qastle/transform.py
++++++index 7011795..e7d4ea4 100644
++++++--- a/qastle/transform.py
+++++++++ b/qastle/transform.py
++++++@@ -198,7 +198,8 @@ class PythonASTToTextASTTransformer(ast.NodeVisitor):
++++++         return self.make_composite_node_string('Min', self.visit(node.source))
++++++ 
++++++     def visit_Sum(self, node):
++++++-        return self.make_composite_node_string('Sum', self.visit(node.source))
+++++++        """TODO: Implement this function"""
+++++++        pass
++++++ 
++++++     def generic_visit(self, node):
++++++         raise SyntaxError('Unsupported node type: ' + str(type(node)))
+++++diff --git a/qastle/transform.py b/qastle/transform.py
+++++index 7011795..a0b15fd 100644
+++++--- a/qastle/transform.py
++++++++ b/qastle/transform.py
+++++@@ -206,11 +206,8 @@ class PythonASTToTextASTTransformer(ast.NodeVisitor):
+++++ 
+++++ class TextASTToPythonASTTransformer(lark.Transformer):
+++++     def record(self, children):
+++++-        if (len(children) == 0
+++++-           or isinstance(children[0], lark.Token) and children[0].type == 'WHITESPACE'):
+++++-            return wrap_ast()
+++++-        else:
+++++-            return wrap_ast(children[0])
++++++        """TODO: Implement this function"""
++++++        pass
+++++ 
+++++     def expression(self, children):
+++++         for child in children:
++++diff --git a/qastle/transform.py b/qastle/transform.py
++++index 7011795..a5e18fa 100644
++++--- a/qastle/transform.py
+++++++ b/qastle/transform.py
++++@@ -183,6 +183,7 @@ class PythonASTToTextASTTransformer(ast.NodeVisitor):
++++         return self.make_composite_node_string('First', self.visit(node.source))
++++ 
++++     def visit_Aggregate(self, node):
+++++        """TODO: Implement this function"""
++++         return self.make_composite_node_string('Aggregate',
++++                                                self.visit(node.source),
++++                                                self.visit(node.seed),
+++diff --git a/qastle/transform.py b/qastle/transform.py
+++index 7011795..42c2789 100644
+++--- a/qastle/transform.py
++++++ b/qastle/transform.py
+++@@ -57,6 +57,7 @@ class PythonASTToTextASTTransformer(ast.NodeVisitor):
+++         return self.visit(node.value)
+++ 
+++     def visit_Name(self, node):
++++        """TODO: Implement this function"""
+++         return node.id
+++ 
+++     def visit_Constant(self, node):
++diff --git a/qastle/linq_util.py b/qastle/linq_util.py
++index c62410b..f57fe9c 100644
++--- a/qastle/linq_util.py
+++++ b/qastle/linq_util.py
++@@ -155,6 +155,7 @@ class InsertLINQNodesTransformer(ast.NodeTransformer):
++ 
++ 
++ def insert_linq_nodes(python_ast):
+++    """TODO: Implement this function"""
++     return InsertLINQNodesTransformer().visit(python_ast)
++ 
++ 
++diff --git a/qastle/transform.py b/qastle/transform.py
++index 7011795..42c2789 100644
++--- a/qastle/transform.py
+++++ b/qastle/transform.py
++@@ -57,6 +57,7 @@ class PythonASTToTextASTTransformer(ast.NodeVisitor):
++         return self.visit(node.value)
++ 
++     def visit_Name(self, node):
+++        """TODO: Implement this function"""
++         return node.id
++ 
++     def visit_Constant(self, node):
+diff --git a/qastle/ast_util.py b/qastle/ast_util.py
+index 69aafbd..6776833 100644
+--- a/qastle/ast_util.py
++++ b/qastle/ast_util.py
+@@ -3,11 +3,15 @@ import sys
+ 
+ 
+ def unwrap_ast(module_node):
+-    if len(module_node.body) == 0:
++    """TODO: Implement this function"""
++    if not module_node.body:
+         return None
++    
++    first_node = module_node.body[0]
++    if isinstance(first_node, ast.Expr):
++        return first_node.value
+     else:
+-        expr_node = module_node.body[0]
+-        return expr_node.value
++        return first_node
+ 
+ 
+ def wrap_ast(node=None):

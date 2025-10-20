@@ -125,8 +125,7 @@ class InsertLINQNodesTransformer(ast.NodeTransformer):
             return First(source=self.visit(source))
         elif function_name == 'Aggregate':
             if len(args) != 2:
-                raise SyntaxError('Aggregate() call must have exactly two arguments; found'
-                                  + str(len(args)))
+                raise SyntaxError('Aggregate() call must have exactly two arguments; found' + str(len(args)))
             if isinstance(args[1], ast.Str):
                 args[1] = unwrap_ast(ast.parse(args[1].s))
             if not isinstance(args[1], ast.Lambda):
