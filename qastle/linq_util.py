@@ -12,7 +12,7 @@ class Where(ast.AST):
 
 class Select(ast.AST):
     def __init__(self, source, selector):
-        self._fields = ['source', 'selector']
+        """TODO: Implement this function"""
         self.source = source
         self.selector = selector
 
