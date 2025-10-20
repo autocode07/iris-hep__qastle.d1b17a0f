@@ -45,8 +45,10 @@ class Count(ast.AST):
 
 
 class Max(ast.AST):
+
     def __init__(self, source):
-        self._fields = ['source']
+        """TODO: Implement this function"""
+        super().__init__()
         self.source = source
 
 
