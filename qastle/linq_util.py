@@ -58,6 +58,7 @@ class Min(ast.AST):
 
 class Sum(ast.AST):
     def __init__(self, source):
+        """TODO: Implement this function"""
         self._fields = ['source']
         self.source = source
 
